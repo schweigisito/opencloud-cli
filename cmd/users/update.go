@@ -14,16 +14,16 @@ var updateCmd = &cobra.Command{
 	Short: "Update a user",
 	Long:  "Update properties of an existing user by their ID or username.",
 	Example: `  # Change a user's display name
-  opencloud users update alice --display-name "Alice Wonderland"
+  ocadm users update alice --display-name "Alice Wonderland"
 
   # Change email address
-  opencloud users update alice --mail alice@newdomain.com
+  ocadm users update alice --mail alice@newdomain.com
 
   # Disable an account
-  opencloud users update alice --account-enabled=false
+  ocadm users update alice --account-enabled=false
 
   # Set preferred language
-  opencloud users update alice --language fr`,
+  ocadm users update alice --language fr`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(c *cobra.Command, args []string) error {
 		userID := args[0]

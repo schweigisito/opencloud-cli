@@ -19,13 +19,13 @@ var getCmd = &cobra.Command{
 	Short: "Get a user by ID or username",
 	Long:  "Retrieve a single user by their ID or onPremisesSamAccountName.",
 	Example: `  # Get a user by ID
-  opencloud users get 4c510ada-c86b-4815-8820-42cdf82c3d51
+  ocadm users get 4c510ada-c86b-4815-8820-42cdf82c3d51
 
   # Get a user with their group memberships expanded
-  opencloud users get alice --expand memberOf
+  ocadm users get alice --expand memberOf
 
   # Get only specific fields
-  opencloud users get alice --select id,displayName,mail`,
+  ocadm users get alice --select id,displayName,mail`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(c *cobra.Command, args []string) error {
 		userID := args[0]

@@ -21,9 +21,9 @@ var (
 var Client *client.Client
 
 var rootCmd = &cobra.Command{
-	Use:   "opencloud",
+	Use:   "ocadm",
 	Short: "OpenCloud CLI - manage your OpenCloud instance",
-	Long: `opencloud is a command-line tool for interacting with the OpenCloud
+	Long: `ocadm is a command-line tool for interacting with the OpenCloud
 libre-graph API. It provides commands for managing users, groups, and more.`,
 	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 		if serverURL == "" {

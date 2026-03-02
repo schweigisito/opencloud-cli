@@ -16,8 +16,8 @@ var deleteCmd = &cobra.Command{
 	Use:   "delete <drive-id>",
 	Short: "Delete a drive",
 	Long:  "Permanently delete a drive (space) by its ID. Prompts for confirmation unless --force is given.",
-	Example: `  opencloud drives delete <drive-id>
-  opencloud drives delete <drive-id> --force`,
+	Example: `  ocadm drives delete <drive-id>
+  ocadm drives delete <drive-id> --force`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(c *cobra.Command, args []string) error {
 		driveID := args[0]

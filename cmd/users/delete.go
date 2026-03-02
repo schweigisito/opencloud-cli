@@ -17,10 +17,10 @@ var deleteCmd = &cobra.Command{
 	Short: "Delete a user",
 	Long:  "Permanently delete a user by their ID or username.",
 	Example: `  # Delete a user (with confirmation prompt)
-  opencloud users delete alice
+  ocadm users delete alice
 
   # Delete without confirmation
-  opencloud users delete alice --force`,
+  ocadm users delete alice --force`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(c *cobra.Command, args []string) error {
 		userID := args[0]

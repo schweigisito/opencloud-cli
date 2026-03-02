@@ -14,10 +14,10 @@ var createCmd = &cobra.Command{
 	Short: "Create a new drive",
 	Long:  "Create a new drive (space) of a specific type.",
 	Example: `  # Create a minimal project space
-  opencloud drives create --name "Mars Project"
+  ocadm drives create --name "Mars Project"
 
   # Create a space with quota and description
-  opencloud drives create \
+  ocadm drives create \
     --name "Marketing" \
     --description "Marketing team collaboration area" \
     --quota 10737418240`,

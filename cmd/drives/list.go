@@ -21,19 +21,19 @@ var listCmd = &cobra.Command{
 	Short: "List all drives",
 	Long:  "Get all available drives (spaces), optionally filtered or sorted.",
 	Example: `  # List all drives as a table
-  opencloud drives list -o table
+  ocadm drives list -o table
 
   # Filter by type
-  opencloud drives list --filter "driveType eq 'project'"
+  ocadm drives list --filter "driveType eq 'project'"
 
   # Filter by ID
-  opencloud drives list --filter "id eq 'uuid'"
+  ocadm drives list --filter "id eq 'uuid'"
 
   # Sort by last modified descending
-  opencloud drives list --orderby "lastModifiedDateTime desc"
+  ocadm drives list --orderby "lastModifiedDateTime desc"
 
   # Use the v1beta1 endpoint (returns unified roles instead of cs3 roles)
-  opencloud drives list --beta`,
+  ocadm drives list --beta`,
 	RunE: func(c *cobra.Command, args []string) error {
 		q := url.Values{}
 		if listFilter != "" {

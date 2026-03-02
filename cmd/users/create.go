@@ -26,10 +26,10 @@ var createCmd = &cobra.Command{
 	Short: "Create a new user",
 	Long:  "Add a new user to the OpenCloud instance.",
 	Example: `  # Create a minimal user
-  opencloud users create --display-name "Alice Smith" --account-name alice --password secret
+  ocadm users create --display-name "Alice Smith" --account-name alice --password secret
 
   # Create a user with full details
-  opencloud users create \
+  ocadm users create \
     --display-name "Bob Jones" \
     --account-name bob \
     --mail bob@example.com \

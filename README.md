@@ -9,7 +9,7 @@ A command-line tool for managing [OpenCloud](https://opencloud.eu) instances via
 ```bash
 git clone https://github.com/opencloud-eu/opencloud-cli
 cd opencloud-cli
-go build -o opencloud .
+go build -o ocadm .
 ```
 
 ### Docker
@@ -74,7 +74,7 @@ All commands require a server URL and credentials. These can be supplied as flag
 List all users, with optional filtering, searching, and sorting.
 
 ```bash
-opencloud users list [flags]
+ocadm users list [flags]
 
 Flags:
   --search string        Search by display name or other properties
@@ -87,16 +87,16 @@ Flags:
 Examples:
 ```bash
 # List all users as a table
-opencloud --server https://cloud.example.com -u admin -p secret users list -o table
+ocadm --server https://cloud.example.com -u admin -p secret users list -o table
 
 # Search by name
-opencloud users list --search "Alice"
+ocadm users list --search "Alice"
 
 # Filter by group membership
-opencloud users list --filter "memberOf/any(x:x/id eq '910367f9-4041-4db1-961b-d1e98f708eaf')"
+ocadm users list --filter "memberOf/any(x:x/id eq '910367f9-4041-4db1-961b-d1e98f708eaf')"
 
 # Sort by display name descending, expand group memberships
-opencloud users list --orderby "displayName desc" --expand memberOf
+ocadm users list --orderby "displayName desc" --expand memberOf
 ```
 
 ---
@@ -106,7 +106,7 @@ opencloud users list --orderby "displayName desc" --expand memberOf
 Get a single user by ID or username.
 
 ```bash
-opencloud users get <user-id> [flags]
+ocadm users get <user-id> [flags]
 
 Flags:
   --select stringArray   Properties to include in response
@@ -115,8 +115,8 @@ Flags:
 
 Examples:
 ```bash
-opencloud users get alice -o table
-opencloud users get 4c510ada-c86b-4815-8820-42cdf82c3d51 --expand memberOf,appRoleAssignments
+ocadm users get alice -o table
+ocadm users get 4c510ada-c86b-4815-8820-42cdf82c3d51 --expand memberOf,appRoleAssignments
 ```
 
 ---
@@ -126,7 +126,7 @@ opencloud users get 4c510ada-c86b-4815-8820-42cdf82c3d51 --expand memberOf,appRo
 Create a new user.
 
 ```bash
-opencloud users create [flags]
+ocadm users create [flags]
 
 Flags:
   --display-name string   Display name (required)
@@ -143,10 +143,10 @@ Flags:
 Examples:
 ```bash
 # Minimal user
-opencloud users create --display-name "Alice Smith" --account-name alice --password secret
+ocadm users create --display-name "Alice Smith" --account-name alice --password secret
 
 # Full user
-opencloud users create \
+ocadm users create \
   --display-name "Bob Jones" \
   --account-name bob \
   --mail bob@example.com \
@@ -164,7 +164,7 @@ opencloud users create \
 Update properties of an existing user. Only the flags you specify are sent to the API.
 
 ```bash
-opencloud users update <user-id> [flags]
+ocadm users update <user-id> [flags]
 
 Flags:
   --display-name string   New display name
@@ -179,9 +179,9 @@ Flags:
 
 Examples:
 ```bash
-opencloud users update alice --display-name "Alice Wonderland"
-opencloud users update alice --mail alice@newdomain.com
-opencloud users update alice --account-enabled=false
+ocadm users update alice --display-name "Alice Wonderland"
+ocadm users update alice --mail alice@newdomain.com
+ocadm users update alice --account-enabled=false
 ```
 
 ---
@@ -191,7 +191,7 @@ opencloud users update alice --account-enabled=false
 Permanently delete a user. Prompts for confirmation unless `--force` is given.
 
 ```bash
-opencloud users delete <user-id> [flags]
+ocadm users delete <user-id> [flags]
 
 Flags:
   -f, --force   Skip confirmation prompt
@@ -199,8 +199,8 @@ Flags:
 
 Examples:
 ```bash
-opencloud users delete alice
-opencloud users delete alice --force
+ocadm users delete alice
+ocadm users delete alice --force
 ```
 
 ---
@@ -210,7 +210,7 @@ opencloud users delete alice --force
 Request an export of a user's personal data. The file is created in the user's personal space.
 
 ```bash
-opencloud users export-personal-data <user-id> [flags]
+ocadm users export-personal-data <user-id> [flags]
 
 Flags:
   --storage-location string   Path in the user's personal space for the export file
@@ -218,7 +218,7 @@ Flags:
 
 Examples:
 ```bash
-opencloud users export-personal-data alice --storage-location "/gdpr-export.zip"
+ocadm users export-personal-data alice --storage-location "/gdpr-export.zip"
 ```
 
 ---
@@ -228,7 +228,7 @@ opencloud users export-personal-data alice --storage-location "/gdpr-export.zip"
 Download a user's profile photo.
 
 ```bash
-opencloud users get-photo <user-id> [flags]
+ocadm users get-photo <user-id> [flags]
 
 Flags:
   --output string   Output file path (use "-" for stdout, default: <user-id>.jpg)
@@ -236,8 +236,8 @@ Flags:
 
 Examples:
 ```bash
-opencloud users get-photo alice --output alice.jpg
-opencloud users get-photo alice --output - | display   # pipe to image viewer
+ocadm users get-photo alice --output alice.jpg
+ocadm users get-photo alice --output - | display   # pipe to image viewer
 ```
 
 ---
@@ -247,7 +247,7 @@ opencloud users get-photo alice --output - | display   # pipe to image viewer
 List all app role assignments for a user.
 
 ```bash
-opencloud users roles list <user-id>
+ocadm users roles list <user-id>
 ```
 
 ---
@@ -257,7 +257,7 @@ opencloud users roles list <user-id>
 Grant a global app role to a user.
 
 ```bash
-opencloud users roles grant <user-id> [flags]
+ocadm users roles grant <user-id> [flags]
 
 Flags:
   --principal-id string   The user's ID (required)
@@ -267,7 +267,7 @@ Flags:
 
 Example:
 ```bash
-opencloud users roles grant alice \
+ocadm users roles grant alice \
   --principal-id 4c510ada-c86b-4815-8820-42cdf82c3d51 \
   --resource-id 910367f9-4041-4db1-961b-d1e98f708eaf \
   --app-role-id 54460fa7-9571-4611-b678-f7a4e8f4c2d5
@@ -280,7 +280,7 @@ opencloud users roles grant alice \
 Remove an app role assignment from a user.
 
 ```bash
-opencloud users roles delete <user-id> <assignment-id>
+ocadm users roles delete <user-id> <assignment-id>
 ```
 
 ---
@@ -290,7 +290,7 @@ opencloud users roles delete <user-id> <assignment-id>
 List all drives (spaces), with optional filtering and sorting.
 
 ```bash
-opencloud drives list [flags]
+ocadm drives list [flags]
 
 Flags:
   --filter string    OData filter expression (e.g. "driveType eq 'project'")
@@ -301,13 +301,13 @@ Flags:
 Examples:
 ```bash
 # List all drives as a table
-opencloud drives list -o table
+ocadm drives list -o table
 
 # List only project spaces
-opencloud drives list --filter "driveType eq 'project'"
+ocadm drives list --filter "driveType eq 'project'"
 
 # Sort by name
-opencloud drives list --orderby "name asc"
+ocadm drives list --orderby "name asc"
 ```
 
 ---
@@ -317,8 +317,8 @@ opencloud drives list --orderby "name asc"
 Get a single drive by its ID.
 
 ```bash
-opencloud drives get <drive-id>
-opencloud drives get <drive-id> -o table
+ocadm drives get <drive-id>
+ocadm drives get <drive-id> -o table
 ```
 
 ---
@@ -328,7 +328,7 @@ opencloud drives get <drive-id> -o table
 Create a new drive (space).
 
 ```bash
-opencloud drives create [flags]
+ocadm drives create [flags]
 
 Flags:
   --name string          Drive name (required)
@@ -339,10 +339,10 @@ Flags:
 Examples:
 ```bash
 # Minimal drive
-opencloud drives create --name "Mars Project"
+ocadm drives create --name "Mars Project"
 
 # Drive with quota and description
-opencloud drives create \
+ocadm drives create \
   --name "Marketing" \
   --description "Marketing team collaboration area" \
   --quota 10737418240
@@ -355,7 +355,7 @@ opencloud drives create \
 Update properties of an existing drive. Only the flags you specify are sent.
 
 ```bash
-opencloud drives update <drive-id> [flags]
+ocadm drives update <drive-id> [flags]
 
 Flags:
   --name string          New drive name
@@ -367,9 +367,9 @@ Flags:
 
 Examples:
 ```bash
-opencloud drives update <drive-id> --name "New Name"
-opencloud drives update <drive-id> --quota 21474836480
-opencloud drives update <drive-id> --description "Updated description"
+ocadm drives update <drive-id> --name "New Name"
+ocadm drives update <drive-id> --quota 21474836480
+ocadm drives update <drive-id> --description "Updated description"
 ```
 
 ---
@@ -379,7 +379,7 @@ opencloud drives update <drive-id> --description "Updated description"
 Permanently delete a drive. Prompts for confirmation unless `--force` is given.
 
 ```bash
-opencloud drives delete <drive-id> [flags]
+ocadm drives delete <drive-id> [flags]
 
 Flags:
   -f, --force   Skip confirmation prompt
@@ -392,8 +392,8 @@ Flags:
 Get the root driveItem of a drive.
 
 ```bash
-opencloud drives get-root <drive-id>
-opencloud drives get-root <drive-id> -o table
+ocadm drives get-root <drive-id>
+ocadm drives get-root <drive-id> -o table
 ```
 
 ---

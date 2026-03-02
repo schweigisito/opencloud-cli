@@ -22,19 +22,19 @@ var listCmd = &cobra.Command{
 	Short: "List users",
 	Long:  "Get all users, optionally filtered, searched, or sorted.",
 	Example: `  # List all users
-  opencloud --server https://cloud.example.com -u admin -p secret users list
+  ocadm --server https://cloud.example.com -u admin -p secret users list
 
   # Search by display name
-  opencloud users list --search "Alice"
+  ocadm users list --search "Alice"
 
   # Filter users by group membership
-  opencloud users list --filter "memberOf/any(x:x/id eq 'group-uuid')"
+  ocadm users list --filter "memberOf/any(x:x/id eq 'group-uuid')"
 
   # Sort by display name descending
-  opencloud users list --orderby "displayName desc"
+  ocadm users list --orderby "displayName desc"
 
   # Expand group memberships
-  opencloud users list --expand memberOf`,
+  ocadm users list --expand memberOf`,
 	RunE: func(c *cobra.Command, args []string) error {
 		q := buildQuery(listSearch, listFilter, listOrderby, listSelect, listExpand)
 		body, status, err := cmd.Client.Do("GET", "/v1.0/users", q, nil)

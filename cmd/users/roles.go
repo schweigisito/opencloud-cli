@@ -21,7 +21,7 @@ var rolesListCmd = &cobra.Command{
 	Use:   "list <user-id>",
 	Short: "List app role assignments for a user",
 	Long:  "Get all global app role assignments granted to a user.",
-	Example: `  opencloud users roles list alice`,
+	Example: `  ocadm users roles list alice`,
 	Args:    cobra.ExactArgs(1),
 	RunE: func(c *cobra.Command, args []string) error {
 		userID := args[0]
@@ -60,7 +60,7 @@ var rolesGrantCmd = &cobra.Command{
   - principal-id: the user's ID
   - resource-id: the service principal or application ID that defines the role
   - app-role-id: the role ID to assign`,
-	Example: `  opencloud users roles grant alice \
+	Example: `  ocadm users roles grant alice \
     --principal-id 4c510ada-c86b-4815-8820-42cdf82c3d51 \
     --resource-id 910367f9-4041-4db1-961b-d1e98f708eaf \
     --app-role-id 54460fa7-9571-4611-b678-f7a4e8f4c2d5`,
@@ -105,7 +105,7 @@ var rolesDeleteCmd = &cobra.Command{
 	Use:   "delete <user-id> <assignment-id>",
 	Short: "Delete an app role assignment from a user",
 	Long:  "Remove a global app role assignment from a user.",
-	Example: `  opencloud users roles delete alice 4c510ada-c86b-4815-8820-42cdf82c3d51:54460fa7-9571-4611-b678-f7a4e8f4c2d5`,
+	Example: `  ocadm users roles delete alice 4c510ada-c86b-4815-8820-42cdf82c3d51:54460fa7-9571-4611-b678-f7a4e8f4c2d5`,
 	Args:    cobra.ExactArgs(2),
 	RunE: func(c *cobra.Command, args []string) error {
 		userID := args[0]

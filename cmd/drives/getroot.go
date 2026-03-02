@@ -14,8 +14,8 @@ var getRootCmd = &cobra.Command{
 	Use:   "get-root <drive-id>",
 	Short: "Get the root item of a drive",
 	Long:  "Retrieve the root driveItem of the given drive (space).",
-	Example: `  opencloud drives get-root <drive-id>
-  opencloud drives get-root <drive-id> -o table`,
+	Example: `  ocadm drives get-root <drive-id>
+  ocadm drives get-root <drive-id> -o table`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(c *cobra.Command, args []string) error {
 		driveID := args[0]

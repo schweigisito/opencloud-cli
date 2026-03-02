@@ -15,10 +15,10 @@ var photoCmd = &cobra.Command{
 	Short: "Download a user's profile photo",
 	Long:  "Retrieve the profile photo of a user and save it to a file or print info.",
 	Example: `  # Save photo to a file
-  opencloud users get-photo alice --output alice.jpg
+  ocadm users get-photo alice --output alice.jpg
 
   # Print to stdout (useful for piping)
-  opencloud users get-photo alice --output -`,
+  ocadm users get-photo alice --output -`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(c *cobra.Command, args []string) error {
 		userID := args[0]

@@ -16,10 +16,10 @@ var exportCmd = &cobra.Command{
 	Long: `Request an export of a user's personal data. The data will be saved
 as a file in the user's personal space at the specified location.`,
 	Example: `  # Export personal data to a specific path
-  opencloud users export-personal-data alice --storage-location "/personal-data-export.zip"
+  ocadm users export-personal-data alice --storage-location "/personal-data-export.zip"
 
   # Export without specifying a location (server chooses default)
-  opencloud users export-personal-data alice`,
+  ocadm users export-personal-data alice`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(c *cobra.Command, args []string) error {
 		userID := args[0]

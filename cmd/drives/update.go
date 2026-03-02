@@ -14,19 +14,19 @@ var updateCmd = &cobra.Command{
 	Short: "Update a drive",
 	Long:  "Update properties of an existing drive (space). Only the flags you specify are sent.",
 	Example: `  # Rename a drive
-  opencloud drives update <drive-id> --name "New Name"
+  ocadm drives update <drive-id> --name "New Name"
 
   # Change description
-  opencloud drives update <drive-id> --description "Updated description"
+  ocadm drives update <drive-id> --description "Updated description"
 
   # Change quota
-  opencloud drives update <drive-id> --quota 21474836480
+  ocadm drives update <drive-id> --quota 21474836480
 
   # Set a drive image (by driveItem ID)
-  opencloud drives update <drive-id> --image-id <item-id>
+  ocadm drives update <drive-id> --image-id <item-id>
 
   # Set a drive readme (by driveItem ID)
-  opencloud drives update <drive-id> --readme-id <item-id>`,
+  ocadm drives update <drive-id> --readme-id <item-id>`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(c *cobra.Command, args []string) error {
 		driveID := args[0]

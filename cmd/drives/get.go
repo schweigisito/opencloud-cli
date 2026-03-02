@@ -13,8 +13,8 @@ var getCmd = &cobra.Command{
 	Use:   "get <drive-id>",
 	Short: "Get a drive by ID",
 	Long:  "Retrieve a single drive (space) by its ID.",
-	Example: `  opencloud drives get 4c510ada-c86b-4815-8820-42cdf82c3d51
-  opencloud drives get 4c510ada-c86b-4815-8820-42cdf82c3d51 -o table`,
+	Example: `  ocadm drives get 4c510ada-c86b-4815-8820-42cdf82c3d51
+  ocadm drives get 4c510ada-c86b-4815-8820-42cdf82c3d51 -o table`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(c *cobra.Command, args []string) error {
 		driveID := args[0]
